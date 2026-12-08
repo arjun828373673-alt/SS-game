@@ -113,3 +113,13 @@ canvas {
     opacity: 0;
     transition: opacity 0.4s;
 }
+
+#dmg {
+   position: fixed;
+   inset: 0;
+   box-shadow: inset 0 0 120px 30px var(--red);
+   opacity: 0;
+   transition: opacity 0.3s;
+   pointer-events: none;
+}
+
