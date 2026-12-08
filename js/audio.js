@@ -21,3 +21,8 @@ const data = nbuf.getChannelData(0);
 for (let i = 0; i < data.length; i++) {
    data[i] = Math.random() * 2 - 1;
 }
+
+const wind = AC.createBufferSource();
+wind.buffer = nbuf;
+wind.loop = true;
+
