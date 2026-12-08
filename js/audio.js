@@ -8,7 +8,7 @@ function initAudio() {
     AC.resume();
     return;
    }
-}
+
 
 AC = new (window.AudioContext || window["webkitAudioContext"]);
 AC = new AudioCtx();
@@ -36,3 +36,10 @@ filter.frequency.value = 350;
 
 const gain = AC.createGain();
 gain.gain.value = 0.06;
+
+wind.connect(filter);
+filter.connect(gain);
+gain.connect(master);
+wind.start();
+}
+
