@@ -58,3 +58,7 @@ filter.connect(gain);
 gain.connect(master);
 src.start(t, Math.random(), dur);
 }
+
+function tone(f0, f1, dur, vol, type, delay = 0) {
+    
+}
