@@ -86,3 +86,4 @@ canvas {
     background: #fff;
     opacity: 0.9;
 }
+#cross::before {}
