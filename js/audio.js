@@ -76,3 +76,11 @@ gain.connect(master);
 osc.start(t);
 osc.stop(t + dur);
 }
+
+const sfx = {
+    shot(v = 1) {
+        noise(0.25, "lowpass", 2500, 0.9 * v);
+        noise(0.07, "highpass", 3500, 0.35 *v);
+        
+    }
+}
