@@ -86,4 +86,30 @@ canvas {
     background: #fff;
     opacity: 0.9;
 }
-#cross::before {}
+#cross::before {
+    left: 10px;
+    top: 0;
+    width: 2px;
+    height: 22px;
+}
+#cross::after {
+    left: 10px;
+    top: 0;
+    width: 22px;
+    height: 2px;
+}
+
+#cross.hit::before, #cross.hit::after {
+    background: var(--red);
+}
+
+#toast {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 20%;
+    text-align: center;
+    font-size: 36px;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
