@@ -159,3 +159,9 @@ button {
     cursor: pointer;
     border-radius: 4px;
 }
+
+kbd {
+    background: #fff;
+    padding: 1px 7px;
+    border-radius: 3px;
+}
