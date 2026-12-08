@@ -60,5 +60,19 @@ src.start(t, Math.random(), dur);
 }
 
 function tone(f0, f1, dur, vol, type, delay = 0) {
-    
+    if (!AC) return;
+    const t = AC.currentTime + delay;
+    const osc = AC.createOscillator();
+    osc.type = type;
+    osc.frequency.setValueAtTime(f0, t);
+    osc.frequency.linearRampToValueAtTime(f1, t + dur);
+
+const gain = AC.createGain();
+gain.gain.setValueAtTime(vol, t);
+gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+osc.connect(gain);
+gain.connect(master);
+osc.start(t);
+osc.stop(t + dur);
 }
