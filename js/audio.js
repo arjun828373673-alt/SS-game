@@ -9,3 +9,15 @@ function initAudio() {
     return;
    }
 }
+
+AC = new (window.AudioContext || window["webkitAudioContext"]);
+AC = new AudioCtx();
+master = AC.createGain();
+master.gain.value = 0.7;
+master.connect(AC.destination);
+ 
+nbuf = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate);
+const data = nbuf.getChannelData(0);
+for (let i = 0; i < data.length; i++) {
+   data[i] = Math.random() * 2 - 1;
+}
