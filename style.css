@@ -1,0 +1,88 @@
+:root {
+    --bg: #10140f;
+    --fg: #e8efe0;
+    --acc: #9bd04b;
+    --red: #e5483b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,body{
+    margin: 0;
+    height: 100%;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: system ui, sans-serif;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+}
+
+#hud {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    font-weight: 700;
+    text-shadow: 0 1px 3px #000;
+}
+
+.tl {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+}
+
+.tr {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    text-align: right;
+}
+
+.bl {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    width: 220px;
+}
+
+.br {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    font-size: 28px;
+}
+
+#bar {
+    height: 14px;
+    background: #0008;
+    border: 1px solid #fff4;
+    margin-top: 4px;
+}
+
+#hp {
+    height: 14px;
+    background: #0008;
+    border: var(--acc);
+    transition: width 0.15s;
+}
+
+#cross {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+}
+
+#cross::before, #cross::after {
+    content: "";
+    position: absolute;
+    background: #fff;
+    opacity: 0.9;
+}
