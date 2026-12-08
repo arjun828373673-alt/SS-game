@@ -38,3 +38,23 @@ gain.connect(master);
 wind.start();
 }
 
+function noise(dur, type, freq, vol, delay = 0) {
+    if (!AC) return;
+    const t = AC.currentTime + delay;
+    const src = AC.createBufferSource();
+    src.buffer = nbuf;
+
+
+const filter = AC.createBiquadFilter();
+filter.type = type;
+filter.frequency.value = freq;
+
+const gain = AC.createGain();
+gain.gain.setValueAtTime(vol, t);
+gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+src.connect(filter);
+filter.connect(gain);
+gain.connect(master);
+src.start(t, Math.random(), dur);
+}
