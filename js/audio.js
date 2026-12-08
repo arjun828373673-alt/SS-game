@@ -11,7 +11,6 @@ function initAudio() {
 
 
 AC = new (window.AudioContext || window["webkitAudioContext"]);
-AC = new AudioCtx();
 master = AC.createGain();
 master.gain.value = 0.7;
 master.connect(AC.destination);
