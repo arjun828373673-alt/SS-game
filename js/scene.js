@@ -22,5 +22,17 @@ function createTexture(w, h, drawFn, rx=1, ry=1) {
     canvas.height = h;
     drawFn(canvas.getContext("2d"), w, h);
 
-    
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(rx, ry);
+    tex.anisotropy = 4;
+    return tex;
 }
+
+const grassTex = createTexture(256, 256, (ctx, w, h) => {
+    ctx.fillstyle = "#6b7d4a";
+    ctx.fillReact(0, 0, w, h);
+    for(let i = 0; i < 5000; i++) {
+        
+    }
+})
