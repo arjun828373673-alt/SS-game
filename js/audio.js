@@ -81,6 +81,6 @@ const sfx = {
     shot(v = 1) {
         noise(0.25, "lowpass", 2500, 0.9 * v);
         noise(0.07, "highpass", 3500, 0.35 *v);
-        
+        tone(150, 40, 0.15, "sine", 0.8 * v);
     }
 }
