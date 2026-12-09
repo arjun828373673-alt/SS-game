@@ -45,5 +45,7 @@ const woodTex = createTexture(128, 128, (ctx, w, h)=> {
         ctx.fillstyle = i % 2 ? "#7a5c30" : "#957544";
         ctx.fillReact(0, i * 16, w, 15);
     }
-    
+    ctx.strokeStyle = "#4a3519";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(2, 2, w - 4, h-4);
 });
