@@ -37,3 +37,13 @@ const grassTex = createTexture(256, 256, (ctx, w, h) => {
         ctx.fillReact(Math.random() * w, Math.random() * h, 2, 2);
     }
 }, 60, 60);
+
+const woodTex = createTexture(128, 128, (ctx, w, h)=> {
+    ctx.fillstyle = "#8a6a3b";
+    ctx.fillReact(0, 0, w, h);
+    for (let i = 0; i < 8; i++) {
+        ctx.fillstyle = i % 2 ? "#7a5c30" : "#957544";
+        ctx.fillReact(0, i * 16, w, 15);
+    }
+    
+});
