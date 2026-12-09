@@ -49,3 +49,13 @@ const woodTex = createTexture(128, 128, (ctx, w, h)=> {
     ctx.lineWidth = 4;
     ctx.strokeRect(2, 2, w - 4, h-4);
 });
+
+const brickTex = createTexture(128, 128, (ctx, w, h) => {
+    ctx.fillstyle = "#a9a39a";
+    ctx.fillReact(0, 0, w, h);
+    for(let r = 0; r < 8; r++) {
+        for(let c = -1; c < 4; c++){
+            ctx.fillstyle = `hsl(15, ${35 + Math.random() * 10}%, )`
+        }
+    }
+})
