@@ -3,3 +3,6 @@ scene.fog = new THREE.Fog(0xcdbfa0, 35, 120);
 
 const camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.1, 300);
 scene.add(camera);
+
+const renderer = new THREE.WebGLRenderer({antialias: true});
+renderer.setSize(innerWidth, innerHeight);
