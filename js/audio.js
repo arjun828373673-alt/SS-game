@@ -87,7 +87,7 @@ const sfx = {
         noise(0.3, "highpass", 3000, 0.3);
     },
     reload() {
-        noise(o.o5, "bandpass", 2000, 0.5);
+        noise(0.05, "bandpass", 2000, 0.5);
         noise(0.06, "bandpass", 1200, 0.5, 0.8);
         noise(0.04, "highpass", 3000, 0.5, 1.35);
     },
@@ -97,5 +97,19 @@ const sfx = {
     head() {
         tone(1900, 1500, 0.05, "square", 0.12);
     },
-    
-}
+    die() {
+        noise(0.3, "lowpass", 400, 0.5);
+        tone(220, 60, 0.3, "sawtooth", 0.15);
+    },
+    hurt() {
+        tone(100, 45, 0.25, "sine", 0.8);
+        noise(0.12, "lowpass", 800, 0.25);
+    },
+    step() {
+        noise(0.06, "lowpass", 500, 0.25);
+    },
+    wave() {
+        tone(440, 440, 0.15, "triangle", 0.25);
+        tone(660, 660, 0.25, "triangle", 0.25, 0.18);
+    }
+};
