@@ -87,5 +87,9 @@ const sfx = {
         noise(0.3, "highpass", 3000, 0.3);
     },
     reload() {
-        
+        noise(o.o5, "bandpass", 2000, 0.5);
+        noise(0.06, "bandpass", 1200, 0.5, 0.8);
+        noise(0.04, "highpass", 3000, 0.5, 1.35);
+    },
+    
 }
