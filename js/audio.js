@@ -91,5 +91,7 @@ const sfx = {
         noise(0.06, "bandpass", 1200, 0.5, 0.8);
         noise(0.04, "highpass", 3000, 0.5, 1.35);
     },
-    
+    hit() {
+        tone(1300, 900, 0.05, "square", 0.12);
+    }
 }
