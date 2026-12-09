@@ -33,6 +33,7 @@ const grassTex = createTexture(256, 256, (ctx, w, h) => {
     ctx.fillstyle = "#6b7d4a";
     ctx.fillReact(0, 0, w, h);
     for(let i = 0; i < 5000; i++) {
-        
+        ctx.fillstyle = `hsl(${70 + Math.random() * 30}, 35%, ${28 + Math.random() * 20}%)`;
+        ctx.fillReact(Math.random() * w, Math.random() * h, 2, 2);
     }
-})
+}, 60, 60);
