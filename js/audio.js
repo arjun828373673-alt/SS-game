@@ -82,5 +82,10 @@ const sfx = {
         noise(0.25, "lowpass", 2500, 0.9 * v);
         noise(0.07, "highpass", 3500, 0.35 *v);
         tone(150, 40, 0.15, "sine", 0.8 * v);
-    }
+    },
+    empty() {
+        noise(0.3, "highpass", 3000, 0.3);
+    },
+    reload() {
+        
 }
