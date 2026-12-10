@@ -56,5 +56,14 @@ for (let i = 0; i < 40; i++) {
             getMat(0x2f5a2a)
         );
         canopy.position.set(x, h + 0.6 + k * 1.6, z);
+        canopy.castShadow = true;
+        scene.add(canopy);
     }
 }
+
+const isBlocked = (x, z, rad) =>
+    solids.some(
+        (c) =>
+            Math.abs(x - c.position.x) < c.userData.hx + rad &&
+            Math.abs(z - c.position.z) < c.userData.hz + rad
+    );
