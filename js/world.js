@@ -38,5 +38,8 @@ for (let i = 0; i < 6; i++) {
 
 for (let i = 0; i < 5; i++) {
     const [x, z] = randPos(12, 55);
-    const color = [0x3b6e8f, 0x]
+    const color = [0x3b6e8f, 0x8f3b3b, 0x4e7a3b][i % 3];
+    const container = makeBox(6, 2.5, 2.4, color, x, 1.25, z);
+    addSolid(container, 3.3, 1.5);
 }
+
