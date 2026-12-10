@@ -49,5 +49,12 @@ for (let i = 0; i < 40; i++) {
     const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.35, h, 8), getMat(0x5a3d22));
     trunk.position.set(x, h / 2, z);
     addSolid(trunk, 0.6, 0.6);
-    
+
+    for(let k = 0; k < 2; k++) {
+        const canopy = new THREE.Mesh(
+            new THREE.ConeGeometry(2.1 - k * 0.6 + 3, 8),
+            getMat(0x2f5a2a)
+        );
+        canopy.position.set(x, h + 0.6 + k * 1.6, z);
+    }
 }
