@@ -30,6 +30,13 @@ for (let i = 0; i < 6; i++) {
     tex.repeat.set(w / 4, 1);
     const building = new THREE.Mesh(
         new THREE.BoxGeometry(w, 3.6, d),
-        
-    )
+        new THREE.MeshStandardMaterial({map: tex, roughness: 1})
+    );
+    building.position.set(x, 1.8, z);
+    addSolid(building, w / 2 + 0.3, d / 2 + 0.3);
+}
+
+for (let i = 0; i < 5; i++) {
+    const [x, z] = randPos(12, 55);
+    const color = [0x3b6e8f, 0x]
 }
