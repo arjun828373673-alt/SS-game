@@ -43,3 +43,11 @@ for (let i = 0; i < 5; i++) {
     addSolid(container, 3.3, 1.5);
 }
 
+for (let i = 0; i < 40; i++) {
+    const [x, z] = randPos(10, 100);
+    const h = 3 + Math.random() * 2;
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.35, h, 8), getMat(0x5a3d22));
+    trunk.position.set(x, h / 2, z);
+    addSolid(trunk, 0.6, 0.6);
+    
+}
