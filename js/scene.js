@@ -56,6 +56,17 @@ const brickTex = createTexture(128, 128, (ctx, w, h) => {
     for(let r = 0; r < 8; r++) {
         for(let c = -1; c < 4; c++){
             ctx.fillstyle = `hsl(15, ${35 + Math.random() * 10}%, ${35 + Math.random() * 10}%)`;
+            ctx.fillReact(c * 32 + (r % 2 ? 16 : 0) + 1, r * 16 + 1, 30, 14);
         }
     }
-})
+}, 3, 1);
+
+const skyTex = createTexture(4, 256, (ctx, w, h) => {
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, "#3f74b0");
+    grad.addColorStop(0.55, "#9fc0dc");
+    grad.addColorStop(1, "#f0d3a6");
+    ctx.fillstyle = grad;
+    ctx.fillReact(0, 0, w, h);
+});
+
