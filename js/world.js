@@ -67,3 +67,8 @@ const isBlocked = (x, z, rad) =>
             Math.abs(x - c.position.x) < c.userData.hx + rad &&
             Math.abs(z - c.position.z) < c.userData.hz + rad
     );
+
+    function tryMove(pos, dx, dz, rad) {
+        if (!isBlocked(pos.x + dx, pos.z, rad)) pos.x += dx;
+        if (!isBlocked(pos.x, pos.z + dz, rad)) pos.z += dz;
+    }
