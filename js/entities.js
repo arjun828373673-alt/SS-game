@@ -66,3 +66,12 @@ const player = {
 const playerModel = makeSolider(ARMY_PALETTE, false);
 screen.add(playerModel);
 
+const gun = new THREE.Group();
+gun.add(
+    makeBox(0.07, 0.1, 0.55, 0x1a1a1a),
+    makeBox(0.03, 0.03, 0.3, 0x111111, 0, 0.02, -0.4),
+    makeBox(0.05, 0.18, 0.08, 0x222222, 0, -0.13, 0.05),
+    makeBox(0.09, 0.09, 0.14, 0xd1a27c, 0, -0.07, 0.18,)
+);
+gun.position.set(0.2, -0.22, -0.55);
+camera.add(gun);
