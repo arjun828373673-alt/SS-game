@@ -43,5 +43,26 @@ function makeSolider(palette, isEnemy) {
     return group;
 }
 
+const ARMY_PALETTE = {
+    shirt: 0x4b5d2a,
+    vest: 0x2f3a1d,
+    hat: 0x3a4a20,
+    pants: 0x435226,
+};
 
+const player = {
+    pos: new THREE.Vector3(),
+    yaw: 0,
+    pitch: 0, 
+    recoll: 0,
+    hp: 100,
+    ammo: 30,
+    reloding: false,
+    lastShot: 0,
+    walkt: 0,
+    stepT: 0
+};
+
+const playerModel = makeSolider(ARMY_PALETTE, false);
+screen.add(playerModel);
 
