@@ -21,5 +21,20 @@ function showToast(text) {
     el.style.opacity = 1;
     setTimeout(() => {
         el.style.opacity = 0;
-    })
+    }, 1800);
+}
+
+function spawnWave() {
+    wave++
+    $("wave").textContent = wave;
+
+    showToast(`WAVE ${wave}`);
+    sfx.wave();
+
+    const count = 3 + wave * 2;
+    for (let i = 0; i < count; i++) {
+        const enemy = makeSoldier(TERRORIST_PALETTE, true);
+        const [x, z] = randPos(35, 50);
+        enemy.position.set(player.pos.x + x, 0, player.pos.z + z);
+    }
 }
