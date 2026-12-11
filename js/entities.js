@@ -12,5 +12,36 @@ function makeSolider(palette, isEnemy) {
     Scarf.userData.head = true;
     group.add(hat);
 
-    
+    if (isEnemy) {
+        const scarf = makeBox(0.33, 0.14, 0.33, palette.hat, 0, 1.62, 0);
+        scarf.userData.head = true;
+        group.add(scarf);
+    }
+
+    const legs = [];
+    for (const side of [-1, 1]) {
+        const leg = new THREE.Group();
+        leg.position.set(side * 0.15, 0.78, 0);
+        leg.add(makeBox(0.24, 0.78, 0.26, palette.paints, 0, -0.39, 0));
+        group.add(leg);
+        legs.push(leg);
+
+        const arm = new THREE.group();
+        arm.position.set(side * 0.15, 0.78, 0);
+        arm.rotation.x = -1.25;
+        arm.add(makeBox(0.14, 0.6, 0.14, palette.plants, 0, -0.39, 0));
+        group.add(leg);
+        legs.add(leg);
+    }
+
+    group.add(makeBox(0.08, 0.1, 0.9, 0x151515, 0.1, 1.3, 0.55));
+    group.userData.legs = legs;
+    group.traverse((obj) => {
+        if (obj.isMesh) obj.castShadow = true;
+    });
+
+    return group;
 }
+
+
+
