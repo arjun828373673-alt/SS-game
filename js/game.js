@@ -160,5 +160,15 @@ function shoot() {
 }
 
 function hurtPlayer(dmg) {
-    player.hp = Math.max()
+    player.hp = Math.max(0, player.hp - dmg);
+    $("hp").style.width = `${player.hp}%`;
+
+    $("dmg").style.opacity =1;
+    setTimeout(() => {
+        $("dmg").style.opacity = 0;
+    }, 150);
+
+    sfx.hurt();
+    if (player.hp <= 0) gameOver();
 }
+
