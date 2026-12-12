@@ -36,5 +36,10 @@ function spawnWave() {
         const enemy = makeSoldier(TERRORIST_PALETTE, true);
         const [x, z] = randPos(35, 50);
         enemy.position.set(player.pos.x + x, 0, player.pos.z + z);
+
+        const meshes = [];
+        enemy.traverse((0) => {
+            if
+        });
     }
 }
