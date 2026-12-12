@@ -38,8 +38,13 @@ function spawnWave() {
         enemy.position.set(player.pos.x + x, 0, player.pos.z + z);
 
         const meshes = [];
-        enemy.traverse((0) => {
-            if
+        enemy.traverse((o) => {
+            if (o.isMesh) meshes.push(o);
         });
+
+        enemy.userData = [];
+        enemy: true, 
+        hp: 100,
+        
     }
 }
