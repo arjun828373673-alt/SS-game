@@ -174,4 +174,15 @@ function hurtPlayer(dmg) {
 
 function canEnemySeePlayer(enemy, dist) {
     const from = new THREE.Vector3(enemy.position.x, 1.3, enemy.position.z);
+    const dir = new THREE.Vector3(player.pos.x - from.x, 0, player.pos.z - from.z).normalize();
+    losRaycaster.set(from, dir);
+    losRaycaster.far = dist;
+    return losRaycaster.intersectorObjects(solids, false).length === 0;
+}
+
+function gameOver() {
+    running = false;
+    document.exitPointerLock();
+    $("msg").innerHTML = `<b>Mission Failed</b><br>Score: ${score} &nbsp;|&nbsp; kills: ${kills} &nbsp:|&nbsp; Wave: ${wave}`;
+    
 }
