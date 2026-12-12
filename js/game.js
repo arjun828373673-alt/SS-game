@@ -38,14 +38,8 @@ function spawnWave() {
         enemy.position.set(player.pos.x + x, 0, player.pos.z + z);
 
         const meshes = [];
-        enemy.traverse((child) => {
-            if (child.isMesh) {
-                meshes.push(child);
-            }
+        enemy.traverse((0) => {
+            if
         });
-
-        enemy.userData = enemy.userData || {};
-        enemy.userData.Data = { meshes };
-        enemies.push(enemy);
     }
 }
