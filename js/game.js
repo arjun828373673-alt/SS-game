@@ -172,3 +172,6 @@ function hurtPlayer(dmg) {
     if (player.hp <= 0) gameOver();
 }
 
+function canEnemySeePlayer(enemy, dist) {
+    const from = new THREE.Vector3(enemy.position.x, 1.3, enemy.position.z);
+}
