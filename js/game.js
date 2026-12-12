@@ -113,3 +113,34 @@ function killEnemy(enemy, isHead) {
     }
 }
 
+function shoot() {
+    const now = performance.now();
+    if (!running || player.reloading || now - player.lastShot < 110) return;
+    if (player.ammo <= 0) {
+        sfx.empty();
+        return reload();
+    }
+
+    player.lastShot = now;
+    player.ammo--;
+    $("ammo").textContent = player.ammo;
+    player.recoil = Math.min(player.recoil + 0.03, 0.12);
+    sfx.shot();
+
+    raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+    const hit = raycaster.intersectorObjects(getTargets(), false)[0];
+
+    const forward = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
+    const origin = new THREE.Vector3(player.pos.x, 1.3, player.pos.z).addScaledVector(forward, 0.9);
+    flash.position.copy(origin);
+    flash.intensity = 3;
+
+    const end = hit ? hit.point : raycaster.ray.at(80, new THREE.Vector3());
+    spawnTracer(origin, end);
+
+    if (hit) {
+        spawnSparks(hit.point);
+        let target = hit.object;
+        while (target && !target.user)
+    }
+}
