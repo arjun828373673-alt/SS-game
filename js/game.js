@@ -45,7 +45,9 @@ function spawnWave() {
         enemy.userData = {
             enemy: true,
             hp: 100,
-            cd: 0
+            cd: 1 + Math.random() * 2,
+            speed: 2 + Math.random() * 1.5 + wave * 0.1,
+            side: Math.random()
         };
     }
 }
