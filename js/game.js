@@ -42,9 +42,10 @@ function spawnWave() {
             if (o.isMesh) meshes.push(o);
         });
 
-        enemy.userData = [];
-        enemy: true, 
-        hp: 100,
-        
+        enemy.userData = {
+            enemy: true,
+            hp: 100,
+            cd: 0
+        };
     }
 }
