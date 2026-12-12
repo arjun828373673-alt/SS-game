@@ -93,3 +93,23 @@ function reload() {
     $("ammo").textContent = 30;
     }, 1600);
 }
+
+function killEnemy(enemy, isHead) {
+    enemies = enemies.filter((x) => x !== enemy);
+    enemy.userData.fall = 0;
+    enemy.userData.life = 4;
+    dead.push(enemy);
+
+    sfx.die();
+    kills++;
+    score += isHead ? 150 : 100;
+    $("score").textContent = score;
+    $("kills").textContent = kills;
+
+    if (!enemies.length) {
+        setTimeout(() => {
+            if (running) spawnWave();
+        }, 2500);
+    }
+}
+
