@@ -141,6 +141,10 @@ function shoot() {
     if (hit) {
         spawnSparks(hit.point);
         let target = hit.object;
-        while (target && !target.user)
+        while (target && !target.userData.enemy) target.parent;
+
+        if (target) {
+            const isHead = Boolean(hit.object.userData.enemy) target = target.parent;
+        }
     }
 }
