@@ -47,7 +47,39 @@ function spawnWave() {
             hp: 100,
             cd: 1 + Math.random() * 2,
             speed: 2 + Math.random() * 1.5 + wave * 0.1,
-            side: Math.random()
+            side: Math.random() < 0.5 ? -1 : 1,
+            t: Math.random() * 10,
+            meshes,
+            legs: enemy.userData.legs
         };
+
+        screen.add(enemy);
+        enemies.push(enemy);
     }
+}
+
+function spawnSparks(pos) {
+    for (let i = 0; i < 7; i++) {
+        const spark = new THREE.Mesh(sparkGeo, sparkMat);
+        spark.position.copy(pos);
+        spark.userData = {
+            v: new THREE.Vector3((Math.random() - 0.5) * 4, Math.random() * 4, (Math.random() - 0.5) * 4),
+            life: 0.4
+        };
+        screen.add(spark);
+        sparks.push(spark);
+    }
+}
+
+function spawnTracer(start, end) {
+    const line = new THREE.line(
+        new THREE.BufferGeometry(). setFromPoints([start, end]),
+        new THREE.lineBasicMaterial({ color: 0xffe08a})
+    );
+    screen.add(line);
+    setTimeout(() => screen.remove(line), 60);
+}
+
+function reload() {
+    if (player)
 }
