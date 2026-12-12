@@ -81,5 +81,15 @@ function spawnTracer(start, end) {
 }
 
 function reload() {
-    if (player)
+    if (player.reloading || player.ammo === 30) return;
+    player.reloading = true;
+    $("rl").textContent = "RELOADING";
+    sfx.reload();
+
+ setTimeout(() => {
+    player.ammo = 30;
+    player.reloading = false;
+    $("rl").textContent = "";
+    $("ammo").textContent = 30;
+    }, 1600);
 }
