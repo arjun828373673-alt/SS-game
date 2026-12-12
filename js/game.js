@@ -145,7 +145,20 @@ function shoot() {
 
         if (target) {
             const isHead = Boolean(hit.object.userData.enemy);
-            target = target.parent;
+           target.userData.hp -= isHead ? 100 : 34;
+           if (isHead) sfx.head();
+           else sfx.hit();
+
+           $("cross").classList.add("hit");
+           setTimeout(() => $("cross").classList.remove("hit"), 90);
+
+           if (target.userData.hp <= 0) killEnemy(target, isHead);
         }
     }
+
+    if(player.ammo === 0) reload();
+}
+
+function hurtPlayer(dmg) {
+    player.hp = Math.max()
 }
