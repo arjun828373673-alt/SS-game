@@ -400,7 +400,22 @@ function loop(now) {
     } else {
         const offset = new THREE.Vector3(Math.cos(player.yaw) * 0.7, 0.5, -Math.sin(player.yaw) * 0.7)
         .add(
-            new THREE.Vector3(Math)
-        )
+            new THREE.Vector3(Math.sin(player.yaw), 0, Math.cos(player.yaw)).multiplyScalar(
+                3.6 * Math.cos(player.pitch)
+            )
+        );
+        camera.position.copy(headPos).add(offset);
+        camera.position.y = Math.max(0.3, camera.position.y - Math.sin(player.pitch) * 3.2);
+        camera.rotation.set(player.pitch + player.recoil, player.yaw, 0);
     }
+
+    gun.visible = fpp;
+    gun.position.z = -0.55 + player.recoil * 1.2;
+    gun.rotation.x = player.recoil * 2;
+
+    sky.position.copy(camera.position);
+    renderer.render(screen, camera);
+
 }
+
+requestAnimationFrame(loop);
