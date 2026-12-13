@@ -93,8 +93,8 @@ canvas {
     height: 22px;
 }
 #cross::after {
-    left: 10px;
-    top: 0;
+    top: 10px;
+    left: 0;
     width: 22px;
     height: 2px;
 }
