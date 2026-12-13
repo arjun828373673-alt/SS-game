@@ -363,4 +363,12 @@ function loop(now) {
         }
         if (data.life <= 0) screen.remove(enemy);
     }
+    dead = dead.filter((e) => e.userData.life > 0);
+
+    for (const spark of sparks) {
+        spark.position.addScaledVector(spark.userData.v, dt);
+        spark.userData.v.y -= 12 * dt;
+        spawnSparks.userData.life -= dt;
+        if (spark.userData.life <= 0) screen.remove(spark);
+    }
 }
