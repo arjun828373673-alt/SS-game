@@ -25,7 +25,7 @@ const wind = AC.createBufferSource();
 wind.buffer = nbuf;
 wind.loop = true;
 
-const filter = AC.createBufferFilter();
+const filter = AC.createBiquadFilter();
 filter.type = "lowpass";
 filter.frequency.value = 350;
 
