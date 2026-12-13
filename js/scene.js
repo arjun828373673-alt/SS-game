@@ -91,6 +91,9 @@ Object.assign(sun.shadow.camera, {
 });
 scene.add(sun, sun.target);
 
+const flash = new THREE.PointLight(0xffaa55, 0, 12);
+scene.add(flash);
+
 const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(500, 500),
     new THREE.MeshStandardMaterial({map: grassTex, roughness: 1})
