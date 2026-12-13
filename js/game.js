@@ -225,4 +225,43 @@ function resumeGame() {
     renderer.domElement.requestPointLock();
 }
 
-$
+$("start").onclick = startNew;
+
+document.addEventListener("pointerlockchange", () => {
+    if (!document.pointerlockElement && running) {
+        running = false;
+        $("msg").textContent = "Paused.";
+        $("start").textContent = "Resume";
+        $("start").onclick = resumeGame;
+        $("menu").style.display = "flex";
+    }
+});
+
+addEventListener("mousemove", (e) => {
+    if (!document.pointerLockElement) return;
+    player.yaw -= e.movementX * 0.0022;
+    player.pitch = clamp(player.pitch - e.movementY * 0.0022, -1.2, 1.2);
+});
+
+addEventListener("mousedown", () => {
+    keys.mouse = true;
+    shoot();
+});
+
+addEventListener("mouseup", () => {
+    keys.mouse = false;
+});
+
+addEventListener("keydown", (e) => {
+    keys[e.code] = true;
+    if (e.code === "keyV") {
+        fpp =!fpp;
+        $("view").textContent = fpp ? "FPP" : "TPP";
+    }
+    if (e.code === "keyR") reload();
+    if (e.code === "keyM" && master) {
+        muted = !muted;
+        master.gain.value = muted ? 0 : 0.7;
+    } 
+});
+
