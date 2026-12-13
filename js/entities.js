@@ -50,6 +50,8 @@ const ARMY_PALETTE = {
     pants: 0x435226,
 };
 
+const TERRORIST_PALETTE = {shirt: 0x3b3b3b, vest: 0x5a4a32, hat: 0x1d1d1d, pants:0x2e2a24};
+
 const player = {
     pos: new THREE.Vector3(),
     yaw: 0,
