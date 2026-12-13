@@ -143,10 +143,9 @@ canvas {
 }
 
 #menu p {
-    max-width: 0 0 8px;
-    font-size: clamp(28px, 6vw, 56px);
-    letter-spacing: 2px;
-    color: var(--acc);
+   max-width: 560;
+   line-height: 1.6;
+   margin: 6px 0;
 }
 
 button {
