@@ -373,8 +373,8 @@ function loop(now) {
     }
     sparks = sparks.filter((s) => s.userData.life > 0);
 
-    flash.intensityv = Math.max(0, flash.intensity - dt * 40);
-    player.recoll *= Math.pow(0.002, dt);
+    flash.intensity = Math.max(0, flash.intensity - dt * 40);
+    player.recoil *= Math.pow(0.002, dt);
 
     playerModel.position.copy(player.pos);
     playerModel.rotation.y = player.yaw + Math.PI;
