@@ -13,7 +13,7 @@ const losRaycaster = new THREE.Raycaster();
 const sparkGeo = new THREE.BoxGeometry(0.06, 0.06, 0.06);
 const sparkMat = new THREE.MeshBasicMaterial({color: 0xffc66});
 
-const getTargets = () => solids.concat(...enemies.map((e) => e.user.Data.meshes));
+const getTargets = () => solids.concat(...enemies.map((e) => e.userData.meshes));
 
 function showToast(text) {
     const el = $("toast");
@@ -53,7 +53,7 @@ function spawnWave() {
             legs: enemy.userData.legs
         };
 
-        screen.add(enemy);
+        scene.add(enemy);
         enemies.push(enemy);
     }
 }
@@ -66,7 +66,7 @@ function spawnSparks(pos) {
             v: new THREE.Vector3((Math.random() - 0.5) * 4, Math.random() * 4, (Math.random() - 0.5) * 4),
             life: 0.4
         };
-        screen.add(spark);
+        scene.add(spark);
         sparks.push(spark);
     }
 }
@@ -371,7 +371,7 @@ function loop(now) {
         spawnSparks.userData.life -= dt;
         if (spark.userData.life <= 0) screen.remove(spark);
     }
-    spark = spark.fliter((s) => s.userData.life > 0);
+    spark = sparks.fliter((s) => s.userData.life > 0);
 
     flash.intensityv = Math.max(0, flash.intensity - dt * 40);
     player.recoll *= Math.pow(0.002, dt);
