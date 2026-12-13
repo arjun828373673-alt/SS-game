@@ -105,4 +105,6 @@ const getMat = (color) =>
 
 const makeBox = (w, h, d, color, x = 0, y = 0, z = 0) => {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), getMat(color));
+    mesh.position.set(x, y, z);
+    return mesh;
 };
