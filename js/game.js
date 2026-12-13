@@ -6,6 +6,7 @@ let wave = 0;
 let enemies = [];
 let dead = [];
 let sparks = [];
+let nextWaveTimer = -1;
 const keys = {};
 
 const raycaster = new THREE.Raycaster();
@@ -377,7 +378,7 @@ function loop(now) {
         if (spark.userData.life <= 0) scene.remove(spark);
     }
     sparks = sparks.filter((s) => s.userData.life > 0);
-    
+
 
     flash.intensity = Math.max(0, flash.intensity - dt * 40);
     player.recoil *= Math.pow(0.002, dt);
