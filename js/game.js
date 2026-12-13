@@ -266,7 +266,7 @@ addEventListener("keydown", (e) => {
 });
 
 addEventListener("keyup", (e) => {
-    Keys[e.code] = false;
+    keys[e.code] = false;
 });
 
 let prevTime = performance.now();
@@ -280,7 +280,7 @@ function loop(now) {
     let sprint = false;
 
     if (running) {
-        sprint = Boolean(Keys.shiftLeft);
+        sprint = Boolean(keys.ShiftLeft);
         const speed = (sprint ? 9 : 5.5) * dt;
         const forward = { x: -Math.sin(player.yaw), z: -Math.cos(player.yaw) };
         const right = {x:Math.cos(player.yaw), z: -Math.sin(player.yaw) };
@@ -324,7 +324,7 @@ function loop(now) {
                 tryMove(
                     enemy.position,
                     (-dz / dist) * data.side * data.speed * 0.4 * dt,
-                    (-dx / dist) * data.side * data.speed * 0.4 * dt,
+                    (dx / dist) * data.side * data.speed * 0.4 * dt,
                     0.4
                 );
             }
@@ -348,8 +348,8 @@ function loop(now) {
         const legs = enemy.userData.legs;
         const stride = Math.sin(enemy.userData.t * 9) * 0.6;
         if (legs && legs[0]) {
-            legs[0].rotation.z = stride;
-            legs[1].rotation.z = -stride;
+            legs[0].rotation.x = stride;
+            legs[1].rotation.x = -stride;
         }
     }
 
