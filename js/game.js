@@ -184,5 +184,22 @@ function gameOver() {
     running = false;
     document.exitPointerLock();
     $("msg").innerHTML = `<b>Mission Failed</b><br>Score: ${score} &nbsp;|&nbsp; kills: ${kills} &nbsp:|&nbsp; Wave: ${wave}`;
-    
+    $("start").textContent = "TRY AGAIN";
+    $("start").onclick = startNew;
+    $("menu").style.display = "flex";
 }
+
+function startNew() {
+    initAudio();
+    [...enemies, ...dead].forEach((e) => screen.remove(e));
+    enemies = [];
+    dead = [];
+}
+
+Object.assign(player, {
+    hp: 100,
+    ammo: 30,
+    reloading: false,
+    recoil: 0
+});
+player.pos.set(0, 0, 0,);
