@@ -348,6 +348,8 @@ function loop(now) {
         const legs = enemy.userData.legs;
         const stride = Math.sin(enemy.userData.t * 9) * 0.6;
         if (legs && legs[0]) {
-            
+            legs[0].rotation.z = stride;
+            legs[1].rotation.z = -stride;
         }
     }
+}
