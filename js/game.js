@@ -352,4 +352,15 @@ function loop(now) {
             legs[1].rotation.z = -stride;
         }
     }
+
+    for (const enemy of dead) {
+        const data = enemy.userData;
+        data.life -= dt;
+        if (data.fall < 1.5) {
+            const step = Math.min(dt * 3, 1.5 - data.fall);
+            enemy.rotationX(-step);
+            data.fall += step;
+        }
+        if (data.life <= 0) screen.remove(enemy);
+    }
 }
