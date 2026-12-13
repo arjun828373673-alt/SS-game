@@ -371,4 +371,21 @@ function loop(now) {
         spawnSparks.userData.life -= dt;
         if (spark.userData.life <= 0) screen.remove(spark);
     }
+    spark = spark.fliter((s) => s.userData.life > 0);
+
+    flash.intensityv = Math.max(0, flash.intensity - dt * 40);
+    player.recoll *= Math.pow(0.002, dt);
+
+    playerModel.position.copy(player.pos);
+    playerModel.rotation.y = player.yaw + Math.PI;
+    playerModel.visible = !fpp;
+
+    const swing = moving ? Math.sin(player.walkT) * 0.6 : 0;
+    playerModel.userData.legs[0].rotation.x = swing;
+    playerModel.userData.legs[1].rotation.x = -swing;
+
+    Sun.position.set(player.pos.x + 35, 55, player.pos.z + 20);
+    sun.target.position.copy(player.pos);
+
+    const targetFov = 
 }
