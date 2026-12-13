@@ -149,14 +149,15 @@ canvas {
 }
 
 button {
-    font: inherit;
-    font-weight: 700;
-    padding: 12px 32px;
-    margin-top: 16px;
-    background: var(--acc);
-    color: #111;
-    cursor: pointer;
-    border-radius: 4px;
+   font: inherit;
+   font-weight: 700;
+   padding: 12px 32px;
+   margin-top: 16px;
+   border:0;
+   background: var(--acc);
+   color: #111;
+   cursor: pointer;
+   border-radius: 4px;
 }
 
 kbd {
