@@ -8,21 +8,21 @@ function makeSolider(palette, isEnemy) {
     head.userData.head = true;
     group.add(head);
 
-    const hat = makeBox(0.33, 0.14, 0.33, palette.hat, 0, 1.62, 0);
-    Scarf.userData.head = true;
-    group.add(hat);
+   const hat = makeBox(0.38, isEnemy ? 0.2 : 0.14, 0.38, palette.hat, 0, isEnemy ? 1.9 : 1.88, 0);
+   hat.userData.head = true;
+   group.add(hat);
 
-    if (isEnemy) {
-        const scarf = makeBox(0.33, 0.14, 0.33, palette.hat, 0, 1.62, 0);
-        hat.userData.head = true;
-        group.add(scarf);
-    }
+ if (isEnemy) {
+    const scarf = makeBox(0.33, 0.14, 0.33, palette.hat, 0, 1.62, 0);
+    scarf.userData.head = true;
+    group.add(scarf);
+}
 
     const legs = [];
     for (const side of [-1, 1]) {
         const leg = new THREE.Group();
         leg.position.set(side * 0.15, 0.78, 0);
-        leg.add(makeBox(0.24, 0.78, 0.26, palette.paints, 0, -0.39, 0));
+        leg.add(makeBox(0.24, 0.78, 0.26, palette.pants, 0, -0.39, 0));
         group.add(leg);
         legs.push(leg);
 
