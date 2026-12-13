@@ -128,7 +128,7 @@ function shoot() {
     sfx.shot();
 
     raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
-    const hit = raycaster.intersectorObjects(getTargets(), false)[0];
+    const hit = raycaster.intersectObjects(getTargets(), false)[0];
 
     const forward = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
     const origin = new THREE.Vector3(player.pos.x, 1.3, player.pos.z).addScaledVector(forward, 0.9);
