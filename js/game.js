@@ -11,7 +11,7 @@ const keys = {};
 const raycaster = new THREE.Raycaster();
 const losRaycaster = new THREE.Raycaster();
 const sparkGeo = new THREE.BoxGeometry(0.06, 0.06, 0.06);
-const sparkMat = new THREE.MeshBasicMaterial({color: 0xffc66});
+const sparkMat = new THREE.MeshBasicMaterial({color: 0xffcc66});
 
 const getTargets = () => solids.concat(...enemies.map((e) => e.userData.meshes));
 
@@ -72,12 +72,12 @@ function spawnSparks(pos) {
 }
 
 function spawnTracer(start, end) {
-    const line = new THREE.line(
+    const line = new THREE.Line(
         new THREE.BufferGeometry(). setFromPoints([start, end]),
-        new THREE.lineBasicMaterial({ color: 0xffe08a})
+        new THREE.LineBasicMaterial({ color: 0xffe08a})
     );
-    screen.add(line);
-    setTimeout(() => screen.remove(line), 60);
+    scene.add(line);
+    setTimeout(() => scene.remove(line), 60);
 }
 
 function reload() {
