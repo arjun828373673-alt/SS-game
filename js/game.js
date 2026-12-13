@@ -284,7 +284,7 @@ function loop(now) {
         if (keys.ArrowRight) player.yaw -= turn;
         if (keys.ArrowUp) player.pitch = clamp(player.pitch + turn, -1.2, -1.2);
         if (keys.ArrowDown) player.pitch = clamp(player.pitch - turn, -1.2, 1.2);
-        
+
         sprint = Boolean(keys.ShiftLeft);
         const speed = (sprint ? 9 : 5.5) * dt;
         const forward = { x: -Math.sin(player.yaw), z: -Math.cos(player.yaw) };
@@ -370,13 +370,14 @@ function loop(now) {
     }
     dead = dead.filter((e) => e.userData.life > 0);
 
-    for (const spark of sparks) {
+        for (const spark of sparks) {
         spark.position.addScaledVector(spark.userData.v, dt);
         spark.userData.v.y -= 12 * dt;
-        spawnSparks.userData.life -= dt;
-        if (spark.userData.life <= 0) screen.remove(spark);
+        spark.userData.life -= dt;
+        if (spark.userData.life <= 0) scene.remove(spark);
     }
     sparks = sparks.filter((s) => s.userData.life > 0);
+    
 
     flash.intensity = Math.max(0, flash.intensity - dt * 40);
     player.recoil *= Math.pow(0.002, dt);
