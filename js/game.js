@@ -387,5 +387,20 @@ function loop(now) {
     Sun.position.set(player.pos.x + 35, 55, player.pos.z + 20);
     sun.target.position.copy(player.pos);
 
-    const targetFov = 
+    const targetFov = sprint && moving ? 82 : 75;
+    camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 8);
+    camera.updateProjectionMatrix();
+    camera.rotation.order = "YXZ";
+
+    const headPos = new THREE.Vector3(player.pos.x, 1.6, player.pos.z);
+    if (fpp) {
+        camera.position.copy(headPos);
+        camera.position.y += moving ? Math.sin(player.walkT * 2) * 0.03 : 0;
+        camera.rotation.set(player.pitch + player.recoil, player.yaw, 0);
+    } else {
+        const offset = new THREE.Vector3(Math.cos(player.yaw) * 0.7, 0.5, -Math.sin(player.yaw) * 0.7)
+        .add(
+            new THREE.Vector3(Math)
+        )
+    }
 }
