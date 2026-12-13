@@ -64,8 +64,8 @@ const player = {
     stepT: 0
 };
 
-const playerModel = makeSolider(ARMY_PALETTE, false);
-screen.add(playerModel);
+const playerModel = makeSoldier(ARMY_PALETTE, false);
+scene.add(playerModel);
 
 const gun = new THREE.Group();
 gun.add(
