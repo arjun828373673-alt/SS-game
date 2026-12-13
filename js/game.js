@@ -358,10 +358,10 @@ function loop(now) {
         data.life -= dt;
         if (data.fall < 1.5) {
             const step = Math.min(dt * 3, 1.5 - data.fall);
-            enemy.rotationX(-step);
+            enemy.rotateX(-step);
             data.fall += step;
         }
-        if (data.life <= 0) screen.remove(enemy);
+        if (data.life <= 0) scene.remove(enemy);
     }
     dead = dead.filter((e) => e.userData.life > 0);
 
@@ -371,7 +371,7 @@ function loop(now) {
         spawnSparks.userData.life -= dt;
         if (spark.userData.life <= 0) screen.remove(spark);
     }
-    spark = sparks.fliter((s) => s.userData.life > 0);
+    sparks = sparks.filter((s) => s.userData.life > 0);
 
     flash.intensityv = Math.max(0, flash.intensity - dt * 40);
     player.recoll *= Math.pow(0.002, dt);
