@@ -14,7 +14,7 @@ function makeSolider(palette, isEnemy) {
 
     if (isEnemy) {
         const scarf = makeBox(0.33, 0.14, 0.33, palette.hat, 0, 1.62, 0);
-        scarf.userData.head = true;
+        hat.userData.head = true;
         group.add(scarf);
     }
 
