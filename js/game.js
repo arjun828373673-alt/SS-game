@@ -194,12 +194,35 @@ function startNew() {
     [...enemies, ...dead].forEach((e) => screen.remove(e));
     enemies = [];
     dead = [];
-}
 
-Object.assign(player, {
+
+ Object.assign(player, {
     hp: 100,
     ammo: 30,
     reloading: false,
     recoil: 0
-});
-player.pos.set(0, 0, 0,);
+   });
+ player.pos.set(0, 0, 0,);
+
+ score = 0;
+ kills = 0;
+ wave = 0;
+  $("score").textContent = 0;
+  $("kills").textContent = 0;
+  $("hp").style.width = "100%";
+  $("ammo").textContent = 30;
+  $("rl").textContent = "";
+
+ spawnWave();
+ running = true;
+ $("menu").style.display = "none";
+ renderer.domElement.requestPointLock();
+}
+
+function resumeGame() {
+    running = true;
+    $("menu").style.display = "none";
+    renderer.domElement.requestPointLock();
+}
+
+$
