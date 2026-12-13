@@ -59,7 +59,7 @@ gain.connect(master);
 src.start(t, Math.random(), dur);
 }
 
-function tone(f0, f1, dur, vol, type, delay = 0) {
+function tone(f0, f1, dur, type, vol, delay = 0) {
     if (!AC) return;
     const t = AC.currentTime + delay;
     const osc = AC.createOscillator();
