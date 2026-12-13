@@ -228,7 +228,7 @@ function resumeGame() {
 $("start").onclick = startNew;
 
 document.addEventListener("pointerlockchange", () => {
-    if (!document.pointerlockElement && running) {
+    if (!document.pointerLockElement && running) {
         running = false;
         $("msg").textContent = "Paused.";
         $("start").textContent = "Resume";
@@ -254,19 +254,19 @@ addEventListener("mouseup", () => {
 
 addEventListener("keydown", (e) => {
     keys[e.code] = true;
-    if (e.code === "keyV") {
+    if (e.code === "KeyV") {
         fpp =!fpp;
         $("view").textContent = fpp ? "FPP" : "TPP";
     }
-    if (e.code === "keyR") reload();
-    if (e.code === "keyM" && master) {
+    if (e.code === "KeyR") reload();
+    if (e.code === "KeyM" && master) {
         muted = !muted;
         master.gain.value = muted ? 0 : 0.7;
     } 
 });
 
 addEventListener("keyup", (e) => {
-    keys[e.code] = false;
+    Keys[e.code] = false;
 });
 
 let prevTime = performance.now();
@@ -274,13 +274,13 @@ let prevTime = performance.now();
 function loop(now) {
     requestAnimationFrame(loop);
     const dt = Math.min((now - prevTime) / 1000, 0.05);
-    pervTime = now;
+    prevTime = now;
 
     let moving = false;
     let sprint = false;
 
     if (running) {
-        sprint = Boolean(keys.shiftLeft);
+        sprint = Boolean(Keys.shiftLeft);
         const speed = (sprint ? 9 : 5.5) * dt;
         const forward = { x: -Math.sin(player.yaw), z: -Math.cos(player.yaw) };
         const right = {x:Math.cos(player.yaw), z: -Math.sin(player.yaw) };
