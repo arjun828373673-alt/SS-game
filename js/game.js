@@ -384,7 +384,7 @@ function loop(now) {
     playerModel.userData.legs[0].rotation.x = swing;
     playerModel.userData.legs[1].rotation.x = -swing;
 
-    Sun.position.set(player.pos.x + 35, 55, player.pos.z + 20);
+    sun.position.set(player.pos.x + 35, 55, player.pos.z + 20);
     sun.target.position.copy(player.pos);
 
     const targetFov = sprint && moving ? 82 : 75;
@@ -414,7 +414,7 @@ function loop(now) {
     gun.rotation.x = player.recoil * 2;
 
     sky.position.copy(camera.position);
-    renderer.render(screen, camera);
+    renderer.render(scene, camera);
 
 }
 
