@@ -17,7 +17,7 @@ for (let i = 0; i < 24; i++) {
       new THREE.BoxGeometry(size, height, size),
       new THREE.MeshStandardMaterial({map: woodTex, roughness: 1})
     );
-    crate.position.set(x, height, size),
+    crate.position.set(x, height / 2, z),
     addSolid(crate, size / 2 + 0.2, size / 2 + 0.2);
 }
 
@@ -52,8 +52,8 @@ for (let i = 0; i < 40; i++) {
 
     for(let k = 0; k < 2; k++) {
         const canopy = new THREE.Mesh(
-            new THREE.ConeGeometry(2.1 - k * 0.6 + 3, 8),
-            getMat(0x2f5a2a)
+          new THREE.ConeGeometry(2.1 - k * 0.6, 3, 8),
+          getMat(0x2f5a2a)
         );
         canopy.position.set(x, h + 0.6 + k * 1.6, z);
         canopy.castShadow = true;
