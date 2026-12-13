@@ -292,6 +292,14 @@ function loop(now) {
         if (keys.KeyD) { mx += right.x; mz += right.z;}
         if (keys.KeyA) { mx -= right.x; mz -= right.z;}
 
-        
+        moving = Boolean(mx || mz);
+        const len = Math.hypot(mx, mz) || 1;
+        tryMove(player.pos, (mx / len) * speed, (mz / len) * speed, 0.4);
+        player.pos.x = clamp(player.pos.x, -110, 110);
+        player.pos.z = clamp(player.pos.z, -110, 110);
+
+        if (moving) {
+            player.walkT += dt * (sprint ? 13 : 9);
+        }
     }
 }
