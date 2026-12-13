@@ -18,22 +18,21 @@ function makeSolider(palette, isEnemy) {
     group.add(scarf);
 }
 
-    const legs = [];
-    for (const side of [-1, 1]) {
-        const leg = new THREE.Group();
-        leg.position.set(side * 0.15, 0.78, 0);
-        leg.add(makeBox(0.24, 0.78, 0.26, palette.pants, 0, -0.39, 0));
-        group.add(leg);
-        legs.push(leg);
+const legs = [];
+for (const side of [-1, 1]) {
+    const leg = new THREE.Group();
+    leg.position.set(side * 0.15, 0.78, 0);
+    leg.add(makeBox(0.24, 0.78, 0.26, palette.pants, 0, -0.39, 0));
+    group.add(leg);
+    legs.push(leg);
 
-        const arm = new THREE.group();
-        arm.position.set(side * 0.15, 0.78, 0);
-        arm.rotation.x = -1.25;
-        arm.add(makeBox(0.14, 0.6, 0.14, palette.plants, 0, -0.39, 0));
-        group.add(leg);
-        legs.add(leg);
-    }
-
+    const arm = new THREE.Group();
+    arm.position.set(side * 0.4, 1.45, 0);
+    arm.rotation.x = -1.25;
+    arm.add(makeBox(0.14, 0.6, 0.14, palette.shirt, 0, -0.3, 0));
+    group.add(arm);
+}
+   
     group.add(makeBox(0.08, 0.1, 0.9, 0x151515, 0.1, 1.3, 0.55));
     group.userData.legs = legs;
     group.traverse((obj) => {
