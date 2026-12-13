@@ -30,7 +30,7 @@ function createTexture(w, h, drawFn, rx=1, ry=1) {
 }
 
 const grassTex = createTexture(256, 256, (ctx, w, h) => {
-    ctx.fillstyle = "#6b7d4a";
+    ctx.fillStyle = "#6b7d4a";
     ctx.fillReact(0, 0, w, h);
     for(let i = 0; i < 5000; i++) {
         ctx.fillstyle = `hsl(${70 + Math.random() * 30}, 35%, ${28 + Math.random() * 20}%)`;
@@ -39,7 +39,7 @@ const grassTex = createTexture(256, 256, (ctx, w, h) => {
 }, 60, 60);
 
 const woodTex = createTexture(128, 128, (ctx, w, h)=> {
-    ctx.fillstyle = "#8a6a3b";
+    ctx.fillStyle = "#8a6a3b";
     ctx.fillReact(0, 0, w, h);
     for (let i = 0; i < 8; i++) {
         ctx.fillstyle = i % 2 ? "#7a5c30" : "#957544";
@@ -51,11 +51,11 @@ const woodTex = createTexture(128, 128, (ctx, w, h)=> {
 });
 
 const brickTex = createTexture(128, 128, (ctx, w, h) => {
-    ctx.fillstyle = "#a9a39a";
+    ctx.fillStyle = "#a9a39a";
     ctx.fillReact(0, 0, w, h);
     for(let r = 0; r < 8; r++) {
         for(let c = -1; c < 4; c++){
-            ctx.fillstyle = `hsl(15, ${35 + Math.random() * 10}%, ${35 + Math.random() * 10}%)`;
+            ctx.fillStyle = `hsl(15, ${35 + Math.random() * 10}%, ${35 + Math.random() * 10}%)`;
             ctx.fillReact(c * 32 + (r % 2 ? 16 : 0) + 1, r * 16 + 1, 30, 14);
         }
     }
@@ -66,7 +66,7 @@ const skyTex = createTexture(4, 256, (ctx, w, h) => {
     grad.addColorStop(0, "#3f74b0");
     grad.addColorStop(0.55, "#9fc0dc");
     grad.addColorStop(1, "#f0d3a6");
-    ctx.fillstyle = grad;
+    ctx.fillStyle = grad;
     ctx.fillReact(0, 0, w, h);
 });
 
