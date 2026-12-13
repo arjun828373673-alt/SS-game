@@ -1,4 +1,4 @@
-function makeSolider(palette, isEnemy) {
+function makeSoldier(palette, isEnemy) {
     const group = new THREE.Group()
 
     group.add(makeBox(0.6, 0.75, 0.35, palette.shirt, 0, 1.15, 0));
