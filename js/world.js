@@ -10,7 +10,7 @@ function addSolid(mesh, hx, hz) {
 }
 
 for (let i = 0; i < 24; i++) {
-    const size = 1.4 + (0.8 + Math.random() * 0.8);
+    const size = 1.4 + Math.random() * 0.8;
     const height = size * (0.8 + Math.random() * 0.8);
     const [x, z] = randPos(8, 55);
     const crate = new THREE.Mesh(
