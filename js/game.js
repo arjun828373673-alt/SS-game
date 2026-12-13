@@ -144,7 +144,7 @@ function shoot() {
         while (target && !target.userData.enemy) target = target.parent;
 
         if (target) {
-            const isHead = Boolean(hit.object.userData.enemy);
+            const isHead = Boolean(hit.object.userData.head);
            target.userData.hp -= isHead ? 100 : 34;
            if (isHead) sfx.head();
            else sfx.hit();
@@ -177,13 +177,13 @@ function canEnemySeePlayer(enemy, dist) {
     const dir = new THREE.Vector3(player.pos.x - from.x, 0, player.pos.z - from.z).normalize();
     losRaycaster.set(from, dir);
     losRaycaster.far = dist;
-    return losRaycaster.intersectorObjects(solids, false).length === 0;
+    return losRaycaster.intersectObjects(solids, false).length === 0;
 }
 
 function gameOver() {
     running = false;
     document.exitPointerLock();
-    $("msg").innerHTML = `<b>Mission Failed</b><br>Score: ${score} &nbsp;|&nbsp; kills: ${kills} &nbsp:|&nbsp; Wave: ${wave}`;
+    $("msg").innerHTML = `<b>Mission Failed</b><br>Score: ${score} &nbsp;|&nbsp; kills: ${kills} &nbsp;|&nbsp; Wave: ${wave}`;
     $("start").textContent = "TRY AGAIN";
     $("start").onclick = startNew;
     $("menu").style.display = "flex";
@@ -191,7 +191,7 @@ function gameOver() {
 
 function startNew() {
     initAudio();
-    [...enemies, ...dead].forEach((e) => screen.remove(e));
+    [...enemies, ...dead].forEach((e) => scene.remove(e));
     enemies = [];
     dead = [];
 
@@ -216,13 +216,13 @@ function startNew() {
  spawnWave();
  running = true;
  $("menu").style.display = "none";
- renderer.domElement.requestPointLock();
+ renderer.domElement.requestPointerLock();
 }
 
 function resumeGame() {
     running = true;
     $("menu").style.display = "none";
-    renderer.domElement.requestPointLock();
+    renderer.domElement.requestPointerLock();
 }
 
 $("start").onclick = startNew;
