@@ -300,6 +300,13 @@ function loop(now) {
 
         if (moving) {
             player.walkT += dt * (sprint ? 13 : 9);
+            player.stepT -= dt;
+            if (player .stepT <= 0) {
+                sfx.step();
+                player.stepT = sprint ? 0.28 : 0.4;
+            }
         }
+
+        
     }
 }
