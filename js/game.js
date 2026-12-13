@@ -265,3 +265,29 @@ addEventListener("keydown", (e) => {
     } 
 });
 
+addEventListener("keyup", (e) => {
+    keys[e.code] = false;
+});
+
+let prevTime = performance.now();
+
+function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = Math.min((now - prevTime) / 1000, 0.05);
+    pervTime = now;
+
+    let moving = false;
+    let sprint = false;
+
+    if (running) {
+        sprint = Boolean(keys.shiftLeft);
+        const speed = (sprint ? 9 : 5.5) * dt;
+        const forward = { x: -Math.sin(player.yaw), z: -Math.cos(player.yaw) };
+        const right = {x:Math.cos(player.yaw), z: -Math.sin(player.yaw) };
+
+        let mx = 0;
+        let mz = 0;
+        if (keys.KeyW) { mx += forward.x; mz += forward.z;}
+        if (keys.keyS) { mx -= forward.x; mz -= forward.z;}
+    }
+}
