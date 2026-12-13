@@ -55,12 +55,12 @@ const player = {
     pos: new THREE.Vector3(),
     yaw: 0,
     pitch: 0, 
-    recoll: 0,
+    recoil: 0,
     hp: 100,
     ammo: 30,
-    reloding: false,
+    relaoding: false,
     lastShot: 0,
-    walkt: 0,
+    walkT: 0,
     stepT: 0
 };
 
