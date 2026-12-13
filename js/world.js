@@ -4,7 +4,7 @@ function addSolid(mesh, hx, hz) {
     mesh.userData.hx = hx;
     mesh.userData.hz = hz;
     mesh.castShadow = true;
-    mesh.reciveShadow = true;
+    reciveShadow = true;
     scene.add(mesh);
     solids.push(mesh);
 }
