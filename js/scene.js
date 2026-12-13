@@ -98,13 +98,13 @@ const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(500, 500),
     new THREE.MeshStandardMaterial({map: grassTex, roughness: 1})
 );
-ground.rotation.x = Math.PI / 2;
+ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
 
 const materials = {};
 const getMat = (color) => 
-    materials[color] || (material[color] = new THREE.MeshStandardMaterial({ color, roughness: 0.9}));
+    materials[color] || (materials[color] = new THREE.MeshStandardMaterial({ color, roughness: 0.9}));
 
 const makeBox = (w, h, d, color, x = 0, y = 0, z = 0) => {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), getMat(color));
