@@ -288,6 +288,10 @@ function loop(now) {
         let mx = 0;
         let mz = 0;
         if (keys.KeyW) { mx += forward.x; mz += forward.z;}
-        if (keys.keyS) { mx -= forward.x; mz -= forward.z;}
+        if (keys.KeyS) { mx -= forward.x; mz -= forward.z;}
+        if (keys.KeyD) { mx += right.x; mz += right.z;}
+        if (keys.KeyA) { mx -= right.x; mz -= right.z;}
+
+        
     }
 }
