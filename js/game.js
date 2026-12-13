@@ -280,6 +280,10 @@ function loop(now) {
     let sprint = false;
 
     if (running) {
+        if (keys.ArrowLeft) player.yaw += turn;
+        if (keys.ArrowRight) player.yaw -= turn;
+        if (keys.ArrowUp) player.pitch = clamp(player.pitch + turn, -1.2, -1.2);
+        if (keys.ArrowDown) player.pitch = clamp(player.pitch - turn, -1.2, 1.2);
         sprint = Boolean(keys.ShiftLeft);
         const speed = (sprint ? 9 : 5.5) * dt;
         const forward = { x: -Math.sin(player.yaw), z: -Math.cos(player.yaw) };
