@@ -344,8 +344,10 @@ function loop(now) {
         }
     }
 
-    for (const enemy of dead) {
+    for (const enemy of enemies) {
         const legs = enemy.userData.legs;
         const stride = Math.sin(enemy.userData.t * 9) * 0.6;
+        if (legs && legs[0]) {
+            
+        }
     }
-}
