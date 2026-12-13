@@ -204,6 +204,7 @@ function startNew() {
  score = 0;
  kills = 0;
  wave = 0;
+ nextWaveTimer = -1;
   $("score").textContent = 0;
   $("kills").textContent = 0;
   $("hp").style.width = "100%";
@@ -281,6 +282,14 @@ function loop(now) {
         if (keys.ArrowRight) player.yaw -= turn;
         if (keys.ArrowUp) player.pitch = clamp(player.pitch + turn, -1.2, -1.2);
         if (keys.ArrowDown) player.pitch = clamp(player.pitch - turn, -1.2, 1.2);
+
+         if (nextWaveTimer > 0) {
+            nextWaveTimer -= dt;
+            if (nextWaveTimer <= 0) {
+                nextWaveTimer = -1;
+                spawnWave();
+            }
+        }
 
         sprint = Boolean(keys.ShiftLeft);
         const speed = (sprint ? 9 : 5.5) * dt;
