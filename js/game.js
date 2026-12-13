@@ -307,6 +307,45 @@ function loop(now) {
             }
         }
 
-        
+        if (keys.mouse) shoot();
+
+        for (const enemy of enemies) {
+            const data = enemy.userData;
+            const dx = player.pos.x - enemy.position.x;
+            const dz = player.pos.z - enemy.position.z;
+            const dist = Math.hypot(dx, dz) || 1;
+
+            enemy.lookAt(player.pos.x, 0, player.pos.z);
+            data.t += dt;
+
+            if (dist > 14) {
+                tryMove(enemy.position, (dx / dist) * data.speed * dt, (dz / dist) * data.speed * dt, 0.4);
+            } else {
+                tryMove(
+                    enemy.position,
+                    (-dz / dist) * data.side * data.speed * 0.4 * dt,
+                    (-dx / dist) * data.side * data.speed * 0.4 * dt,
+                    0.4
+                );
+            }
+
+            data.cd -= dt;
+            if (data.cd <= 0 && dist < 35 && canEnemySeePlayer(enemy, dist)) {
+                data.cd = 1 + Math.random() * 0.8;
+                spawnTracer(
+                    new THREE.Vector3(enemy.position.x, 1.3, enemy.position.z),
+                    new THREE.Vector3(player.pos.x, 1.3, player.pos.z)
+                );
+                sfx.shot(clamp(1 - dist / 50, 0.1, 0.7));
+                if (Math.random() < Math.max(0.15, 0.5 - dist / 90)) {
+                    hurtPlayer(6 + wave);
+                }
+            }
+        }
+    }
+
+    for (const enemy of dead) {
+        const legs = enemy.userData.legs;
+        const stride = Math.sin(enemy.userData.t * 9) * 0.6;
     }
 }
