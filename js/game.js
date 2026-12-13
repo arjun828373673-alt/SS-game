@@ -107,11 +107,7 @@ function killEnemy(enemy, isHead) {
     $("score").textContent = score;
     $("kills").textContent = kills;
 
-    if (!enemies.length) {
-        setTimeout(() => {
-            if (running) spawnWave();
-        }, 2500);
-    }
+    if (!enemies.length) nextWaveTimer = 2.5;
 }
 
 function shoot() {
