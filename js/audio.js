@@ -65,7 +65,7 @@ function tone(f0, f1, dur, type, vol, delay = 0) {
     const osc = AC.createOscillator();
     osc.type = type;
     osc.frequency.setValueAtTime(f0, t);
-    osc.frequency.linearRampToValueAtTime(f1, t + dur);
+    osc.frequency.exponentialRampToValueAtTime(f1, t + dur);
 
 const gain = AC.createGain();
 gain.gain.setValueAtTime(vol, t);
@@ -84,7 +84,7 @@ const sfx = {
         tone(150, 40, 0.15, "sine", 0.8 * v);
     },
     empty() {
-        noise(0.3, "highpass", 3000, 0.3);
+        noise(0.03, "highpass", 3000, 0.3);
     },
     reload() {
         noise(0.05, "bandpass", 2000, 0.5);
